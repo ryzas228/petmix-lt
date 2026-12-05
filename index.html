@@ -190,6 +190,17 @@ h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
 .mapbtn{position:absolute;left:16px;bottom:16px;z-index:3;background:#fff;color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 10px 30px rgba(20,15,46,.25)}
 footer{background:var(--ink);color:#fff;padding:80px 0 30px;overflow:hidden}
 .ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:rgba(255,255,255,.7);font-size:.95rem}
+.fcols{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.14)}
+.fc small{display:block;color:var(--lilac);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;margin-bottom:16px}
+.fc strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.15;color:#fff}
+.fc>span{display:block;color:rgba(255,255,255,.65);margin-top:6px;max-width:30ch}
+.fc a.fl{display:inline-block;margin-top:18px;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:.88rem;transition:.3s}
+.fc a.fl:hover{background:#fff;color:var(--ink)}
+.fh{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.fh:last-child{border:none}
+.fh b{color:#fff;font-weight:700;white-space:nowrap}
+.fh.off b{color:var(--peach)}
+.cp{text-align:center;color:rgba(255,255,255,.5);font-size:.85rem;margin-top:34px}
 .giant{font-family:var(--serif);font-size:clamp(6rem,25vw,23rem);line-height:.8;letter-spacing:-.04em;text-align:center;margin:40px 0 -2vw;background:linear-gradient(180deg,#fff 10%,rgba(255,255,255,.04) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .giant span{display:inline-block}
 .cm{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(20,15,46,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -234,6 +245,7 @@ footer{background:var(--ink);color:#fff;padding:80px 0 30px;overflow:hidden}
   .sh{margin-bottom:36px}
   .giant{margin-top:30px}
 }
+@media(max-width:960px){.fcols{grid-template-columns:1fr;gap:34px}}
 @media(max-width:560px){
   .wrap{width:90vw}
   .hero{padding-top:104px}
@@ -408,9 +420,17 @@ footer{background:var(--ink);color:#fff;padding:80px 0 30px;overflow:hidden}
 
 <footer class="dark">
   <div class="wrap">
-    <div class="ft"><span>Vandžiogalos pl. 102A, Domeikava</span><span>+370 647 71799</span><span>Pr–Pn 10–18 · Š 10–14</span></div>
+    <div class="fcols">
+      <div class="fc"><small>Adresas</small><strong>Vandžiogalos pl. 102A</strong><span>Domeikava</span><a href="https://www.google.com/maps/dir/?api=1&destination=Petmix%20Vand%C5%BEiogalos%20pl.%20102A%20Domeikava&destination_place_id=ChIJG3E6atge50YRudE226RHw9M" target="_blank" rel="noopener" class="fl">Maršrutas Google Maps ↗</a></div>
+      <div class="fc"><small>Kontaktai</small><strong><a href="tel:+37064771799" class="call">+370 647 71799</a></strong><span>Šunų, kačių ir kitų naminių gyvūnų kirpykla</span></div>
+      <div class="fc"><small>Darbo laikas</small>
+        <div class="fh"><span>Pirmadienis – penktadienis</span><b>10:00 – 18:00</b></div>
+        <div class="fh"><span>Šeštadienis</span><b>10:00 – 14:00</b></div>
+        <div class="fh off"><span>Sekmadienis</span><b>Nedirbame</b></div>
+      </div>
+    </div>
     <div class="giant" id="giant"><span>P</span><span>e</span><span>t</span><span>m</span><span>i</span><span>x</span></div>
-    <div class="ft" style="justify-content:center;margin-top:30px;font-size:.82rem">© <span id="yr"></span> Petmix. Visos teisės saugomos.</div>
+    <div class="cp">© <span id="yr"></span> Petmix</div>
   </div>
 </footer>
 
