@@ -58,9 +58,9 @@ section{position:relative}
 #bar{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brand),var(--peach));transform-origin:0 50%;transform:scaleX(0);z-index:120}
 
 /* nav */
-nav{position:fixed;inset:16px 0 auto 0;z-index:100;display:flex;justify-content:center;pointer-events:none}
-.nav-in{pointer-events:auto;display:flex;align-items:center;gap:30px;padding:9px 9px 9px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:999px;box-shadow:0 12px 40px rgba(20,15,46,.18)}
-.logo-img img{height:38px;width:auto;mix-blend-mode:multiply}
+nav{position:absolute;inset:16px 0 auto 0;z-index:100;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:30px;padding:9px 9px 9px 22px;background:#fff;border-radius:999px;box-shadow:0 12px 40px rgba(20,15,46,.18)}
+.logo-img img{height:38px;width:auto}
 .nav-links{display:flex;gap:6px;font-weight:600;font-size:.92rem}
 .nav-links a{padding:9px 14px;border-radius:999px;color:var(--muted);transition:.25s}
 .nav-links a:hover{background:var(--cream);color:var(--text)}
@@ -265,6 +265,14 @@ footer{background:var(--ink);color:#fff;padding:80px 0 30px;overflow:hidden}
   .ft{flex-direction:column;gap:8px;text-align:center}
   .cmb{padding:42px 22px 30px}
 }
+@media(max-width:960px){
+  #r2{display:none}
+  .rr{width:auto;overflow-x:auto;gap:14px;padding:4px 5vw 18px;margin-bottom:0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rr::-webkit-scrollbar{display:none}
+  .rc{width:84vw;max-width:360px;scroll-snap-align:center;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .rc.sm{width:auto;max-width:none;padding:26px 36px}
+  .rc.sm p{font-size:1.6rem}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -456,8 +464,9 @@ const REV=[
  ['★★★★★','Lankomės reguliariai ir tik rekomenduojame! Personalas malonus, šuniukas visada gražiai sutvarkytas. Ėdalas pigesnis nei parduotuvėje.'],
  ['★★★★★','10/10!','sm'],['★★★★★','Super','sm']
 ];
+const MOB=matchMedia('(max-width:960px)').matches;
 const card=r=>r[2]?`<div class="rc sm"><p>${r[1]}</p></div>`:`<div class="rc"><div class="st">${r[0]}</div><p>${r[1]}</p><div class="who"><span class="av">K</span>Klientas · Google</div></div>`;
-const fill=(id,arr)=>{const h=arr.map(card).join('');document.getElementById(id).innerHTML=h+h+h+h};
+const fill=(id,arr)=>{const h=arr.map(card).join('');document.getElementById(id).innerHTML=MOB?h:h+h+h+h};
 fill('r1',REV);fill('r2',[REV[2],REV[3],REV[0],REV[4],REV[1]]);
 
 /* ---- Lenis + GSAP ---- */
@@ -545,7 +554,7 @@ const rr=(id,dir)=>{const el=document.getElementById(id),w=()=>el.scrollWidth/4;
   const t=gsap.fromTo(el,{x:dir>0?0:()=>-w()},{x:dir>0?()=>-w():0,duration:45,ease:'none',repeat:-1});
   el.addEventListener('pointerenter',()=>gsap.to(t,{timeScale:.15,duration:.5}));
   el.addEventListener('pointerleave',()=>gsap.to(t,{timeScale:1,duration:.5}));};
-rr('r1',1);rr('r2',-1);
+if(!MOB){rr('r1',1);rr('r2',-1);}
 gsap.from('.rev .sh',{y:50,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.rev',start:'top 75%'}});
 
 /* ---- Kontaktai ---- */
